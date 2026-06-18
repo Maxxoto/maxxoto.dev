@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout title="Blog — Maxxoto" description="Thoughts on software engineering, AI agents, and building products.">
+  <Nav />
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    <h1 class="text-2xl font-bold text-text-primary mb-2">Blog</h1>
+    <p class="text-text-secondary mb-10">Thoughts on software engineering, AI agents, and system design.</p>
+
+    {posts.length === 0 ? (
+      <p class="text-text-tertiary">No posts yet. Coming soon.</p>
+    ) : (
+      <div class="space-y-6 stagger">
+        {posts.map((post) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="block p-5 rounded-xl bg-surface-elevated border border-border hover:border-border-hover transition-all duration-200 group"
+          >
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <time class="text-xs text-text-tertiary font-mono">
+                {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              {post.data.tags?.map((tag) => (
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-accent-muted text-accent font-medium">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <h2 class="text-base font-semibold text-text-primary group-hover:text-accent transition-colors duration-200">
+              {post.data.title}
+            </h2>
+            <p class="text-sm text-text-secondary mt-1.5 line-clamp-2">
+              {post.data.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    )}
+  </main>
+
+  <Footer />
+</BaseLayout>
