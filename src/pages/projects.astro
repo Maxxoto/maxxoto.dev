@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import { projects, featuredProject, otherProjects } from "../data/projects";
+---
+
+<Base
+  title="projects — Maxxoto"
+  description="Open-source projects by Ahmat Dani Setiawan: nova-ai, autopr-ai, nodeloverust, odoo-optimize, ethereum-ecommerce."
+  active="projects"
+>
+  <header class="page-head">
+    <div class="section-head">
+      <h1 class="section-title section-title--page"><span class="slashes">//</span> SELECTED_WORK</h1>
+      <span class="section-count">{projects.length} projects</span>
+    </div>
+    <p class="page-lead">
+      Things I build and keep in the open: an agent framework with no framework inside it, a pull-request tool that
+      lives in the terminal, and the infrastructure pieces that hold the rest together. Source and issues live on <a
+        href="https://github.com/maxxoto"
+        target="_blank"
+        rel="noopener noreferrer">github.com/maxxoto<span class="sr-only"> (opens in a new tab)</span></a
+      >.
+    </p>
+  </header>
+
+  <div class="project-grid">
+    <article class="project-card project-featured">
+      <div class="featured-main">
+        <span class="project-id">{featuredProject.id} · {featuredProject.stars}</span>
+        <h2 class="project-name">{featuredProject.name}</h2>
+        <p class="project-desc">{featuredProject.desc}</p>
+        <ul class="tag-list">
+          {featuredProject.tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      </div>
+
+      <dl class="featured-meta">
+        <div class="meta-row">
+          <dt>stars</dt>
+          <dd>{featuredProject.stars}</dd>
+        </div>
+        <div class="meta-row">
+          <dt>stack</dt>
+          <dd>{featuredProject.stack}</dd>
+        </div>
+        <div class="meta-row">
+          <dt>repo</dt>
+          <dd>
+            <a class="project-link" href={featuredProject.repo} target="_blank" rel="noopener noreferrer"
+              >view repo<span class="sr-only"> (opens in a new tab)</span> ↗</a
+            >
+          </dd>
+        </div>
+      </dl>
+    </article>
+
+    {
+      otherProjects.map((project) => (
+        <article class="project-card">
+          <div>
+            <span class="project-id">
+              {project.id}
+              {project.stars ? ` · ${project.stars}` : ""}
+            </span>
+            <h2 class="project-name">{project.name}</h2>
+          </div>
+          <p class="project-desc">{project.desc}</p>
+          <ul class="tag-list">
+            {project.tags.map((tag) => (
+              <li class="tag">{tag}</li>
+            ))}
+          </ul>
+          <a class="project-link" href={project.repo} target="_blank" rel="noopener noreferrer"
+            >view repo<span class="sr-only"> (opens in a new tab)</span> ↗</a
+          >
+        </article>
+      ))
+    }
+  </div>
+</Base>

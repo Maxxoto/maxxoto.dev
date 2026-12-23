@@ -1,227 +1,163 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Base from "../layouts/Base.astro";
+import { loadPosts } from "../utils/posts";
+import { featuredProject, otherProjects } from "../data/projects";
 
-const projects = [
-  {
-    name: 'nova-ai',
-    description: 'Agentic AI framework built from scratch in pure Python — no frameworks, just raw LLM tool calling and reasoning loops.',
-    tech: ['Python', 'LLM', 'Agentic'],
-    url: 'https://github.com/maxxoto/nova-ai',
-    stars: 0,
-    icon: 'brain',
-  },
-  {
-    name: 'autopr-ai',
-    description: 'Automated pull request CLI tool — AI-powered code review and PR generation directly from the terminal.',
-    tech: ['TypeScript', 'CLI', 'AI'],
-    url: 'https://github.com/maxxoto/autopr-ai',
-    stars: 1,
-    icon: 'git-branch',
-  },
-  {
-    name: 'nodeloverust',
-    description: 'Experimental FFI bridge between Node.js and Rust using neon-bindings — native performance from JavaScript.',
-    tech: ['Rust', 'Node.js', 'FFI'],
-    url: 'https://github.com/maxxoto/nodeloverust',
-    stars: 1,
-    icon: 'code-2',
-  },
-  {
-    name: 'odoo-optimize',
-    description: 'Production-ready Docker template for Odoo with HAProxy load balancing, Nginx reverse proxy, and PostgreSQL.',
-    tech: ['Docker', 'DevOps', 'Odoo'],
-    url: 'https://github.com/maxxoto/odoo-optimize',
-    stars: 2,
-    icon: 'container',
-  },
-  {
-    name: 'ethereum-ecommerce',
-    description: 'Blockchain-powered e-commerce platform using Ethereum smart contracts and Web3 integration.',
-    tech: ['Solidity', 'JavaScript', 'Web3'],
-    url: 'https://github.com/maxxoto/ethereum-ecommerce',
-    stars: 0,
-    icon: 'blocks',
-  },
-];
+const { posts, cacheHint } = await loadPosts(50);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const skills = [
-  { category: 'Languages', items: 'Python, Go, TypeScript, JavaScript, Rust' },
-  { category: 'Backend', items: 'Node.js, Express, NestJS, Odoo, RabbitMQ, Kafka, Redis' },
-  { category: 'Frontend', items: 'React, React Native, VueJS, Tailwind CSS, Astro' },
-  { category: 'Databases', items: 'PostgreSQL, MongoDB, MySQL, Firebase' },
-  { category: 'Cloud', items: 'AWS (ECS, EC2, CloudFront, S3), GCP, DigitalOcean' },
-  { category: 'DevOps', items: 'GitLab CI, Ansible, GitHub Actions, Docker, Prometheus, Grafana' },
-  { category: 'AI/ML', items: 'LangChain, Ollama, PyTorch, Hermes Agent' },
-];
+const latest = posts.slice(0, 3);
+const totalPosts = posts.length;
+const lastDate = latest[0]?.dateISO ?? "2026-12-22";
+const shownProjects = otherProjects.slice(0, 2);
+const projectCount = shownProjects.length + 1;
 ---
 
-<BaseLayout title="Maxxoto — Software Engineer" description="Software engineer building AI agents, distributed systems, and developer tools.">
-  <Nav />
+<Base
+  title="Ahmat Dani Setiawan — Software Engineer · AI & Systems"
+  description="Ahmat Dani Setiawan — software engineer in Surabaya, UTC+7. Building AI agents, distributed systems, and developer tooling. Daily dev log, selected work, and CV."
+  active="home"
+>
+  <section class="hero" aria-labelledby="hero-name">
+    <span class="hero-corner hero-corner--tl" aria-hidden="true"></span>
+    <span class="hero-corner hero-corner--tr" aria-hidden="true"></span>
+    <span class="hero-corner hero-corner--bl" aria-hidden="true"></span>
+    <span class="hero-corner hero-corner--br" aria-hidden="true"></span>
 
-  <main>
-    <!-- ── Hero ── -->
-    <section class="max-w-3xl mx-auto px-6 pt-20 pb-16 animate-fade-in">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-8">
-        <img
-          src="https://avatars.githubusercontent.com/u/35524668?v=4"
-          alt="Maxxoto"
-          class="w-16 h-16 rounded-full ring-2 ring-border object-cover"
-        />
-        <div>
-          <h1 class="text-3xl font-bold text-text-primary tracking-tight">
-            Ahmat Dani Setiawan
-          </h1>
-          <p class="text-text-secondary mt-1">
-            <span class="text-accent">Software Engineer</span> · AI & Systems · <span class="font-mono text-sm">5+ yrs</span>
-          </p>
-        </div>
-      </div>
-
-      <p class="text-text-secondary text-lg leading-relaxed max-w-xl">
-        Building AI agents, distributed systems, and developer tooling. Currently exploring autonomous agent architectures and LLM-powered workflows.
+    <div class="hero-main">
+      <span class="kicker"><span class="slashes">//</span> PROFILE — 2026.12</span>
+      <h1 class="hero-name" id="hero-name">Ahmat Dani Setiawan<span class="caret" aria-hidden="true"></span></h1>
+      <p class="hero-role">Software Engineer · AI &amp; Systems · 5+ yrs</p>
+      <p class="hero-lead">
+        Building AI agents, distributed systems, and developer tooling. This node logs one entry most days:
+        experiments, failures, fixes.
       </p>
 
-      <div class="flex items-center gap-4 mt-8">
-        <a
-          href="/cv"
-          class="inline-flex items-center px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors duration-200"
-        >
-          View CV →
-        </a>
-        <a
-          href="/blog"
-          class="inline-flex items-center px-5 py-2.5 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text-primary transition-all duration-200"
-        >
-          Read Blog
-        </a>
-        <a
-          href="mailto:hello@maxxoto.dev"
-          class="inline-flex items-center px-5 py-2.5 border border-border text-text-secondary text-sm font-medium rounded-lg hover:border-border-hover hover:text-text-primary transition-all duration-200"
-        >
-          Contact
-        </a>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/blog">./read_dev_log</a>
+        <a class="btn" href="/cv">cat cv.txt</a>
       </div>
-    </section>
+    </div>
 
-    <!-- ── Projects ── -->
-    <section class="max-w-3xl mx-auto px-6 pb-16">
-      <h2 class="text-lg font-semibold text-text-primary mb-2 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Featured Projects
-      </h2>
-      <p class="text-sm text-text-tertiary mb-8">Open-source work and experiments</p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 stagger">
-        {projects.map((p) => (
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group relative p-5 rounded-xl bg-surface-elevated border border-border hover:border-accent/30 hover:bg-surface-elevated/80 transition-all duration-300"
-          >
-            <div class="flex items-start justify-between mb-3">
-              <div class="w-9 h-9 rounded-lg bg-accent-muted flex items-center justify-center shrink-0">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
-                  {p.icon === 'brain' && <>
-                    <path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
-                    <path d="M12 14v5"/>
-                    <path d="M8 19h8"/>
-                    <path d="M6 12a6 6 0 0 0 12 0"/>
-                  </>
-                  || p.icon === 'git-branch' && <>
-                    <line x1="6" y1="3" x2="6" y2="15"/>
-                    <circle cx="18" cy="6" r="3"/>
-                    <circle cx="6" cy="18" r="3"/>
-                    <path d="M18 9a9 9 0 0 1-9 9"/>
-                  </>
-                  || p.icon === 'code-2' && <>
-                    <polyline points="16 18 22 12 16 6"/>
-                    <polyline points="8 6 2 12 8 18"/>
-                  </>
-                  || p.icon === 'container' && <>
-                    <path d="M22 12h-20"/>
-                    <path d="M22 7h-20"/>
-                    <path d="M22 17h-20"/>
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                  </>
-                  || p.icon === 'blocks' && <>
-                    <rect x="3" y="3" width="7" height="7"/>
-                    <rect x="14" y="3" width="7" height="7"/>
-                    <rect x="14" y="14" width="7" height="7"/>
-                    <rect x="3" y="14" width="7" height="7"/>
-                  </>}
-                </svg>
-              </div>
-              <div class="flex items-center gap-1.5 text-xs text-text-tertiary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <span>{p.stars}</span>
-              </div>
-            </div>
-            <h3 class="text-text-primary font-semibold mb-1.5 group-hover:text-accent transition-colors duration-200">
-              {p.name}
-            </h3>
-            <p class="text-sm text-text-secondary leading-relaxed mb-3 line-clamp-2">
-              {p.description}
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              {p.tech.map((t) => (
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-surface border border-border text-text-tertiary font-medium">
-                  {t}
-                </span>
-              ))}
-            </div>
+    <aside class="hero-readout" aria-labelledby="readout-title">
+      <h2 class="readout-title" id="readout-title">$ tree ~/maxxoto</h2>
+      <ul class="readout-tree">
+        <li>
+          <a href="/blog">
+            <span class="tree-branch" aria-hidden="true">├─</span>
+            <span class="tree-label">./dev_log</span>
+            <span class="tree-note">({totalPosts} entries)</span>
           </a>
-        ))}
-      </div>
+        </li>
+        <li>
+          <a href="/cv">
+            <span class="tree-branch" aria-hidden="true">├─</span>
+            <span class="tree-label">./cv.txt</span>
+          </a>
+        </li>
+        <li>
+          <a href="/projects">
+            <span class="tree-branch" aria-hidden="true">├─</span>
+            <span class="tree-label">./projects/</span>
+            <span class="tree-note">(5 repos)</span>
+          </a>
+        </li>
+        <li>
+          <a href="/cv#summary-title">
+            <span class="tree-branch" aria-hidden="true">└─</span>
+            <span class="tree-label">./about.md</span>
+          </a>
+        </li>
+      </ul>
+      <p class="readout-foot">last_log: {lastDate} · stack: go / python / ts / rust</p>
+    </aside>
+  </section>
 
-      <div class="mt-8 text-center">
-        <a
-          href="https://github.com/maxxoto"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-sm text-text-tertiary hover:text-text-secondary transition-colors duration-200"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-            <path d="M9 18c-4.51 2-5-2-7-2"/>
-          </svg>
-          View all on GitHub
-        </a>
-      </div>
-    </section>
+  <section class="section" aria-labelledby="devlog-title">
+    <div class="section-head">
+      <h2 class="section-title" id="devlog-title"><span class="slashes">//</span> DEV_LOG</h2>
+    </div>
 
-    <!-- ── Skills ── -->
-    <section class="max-w-3xl mx-auto px-6 pb-16">
-      <h2 class="text-lg font-semibold text-text-primary mb-8 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Skills
-      </h2>
+    <div class="log-list">
+      {
+        latest.map((post) => (
+          <a
+            class="log-row"
+            href={`/blog/${post.slug}`}
+            data-tags={post.tagSlugs.join(" ")}
+            data-text={`${post.dateISO} ${post.title} ${post.minutes} min ${post.tagsLine} ${post.excerpt}`}
+          >
+            <span class="log-file">logs/{post.dateISO}.md</span>
+            <span class="log-title">{post.title}</span>
+            <span class="log-meta">{post.minutes} min · {post.tagsLine}</span>
+          </a>
+        ))
+      }
+    </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
-        {skills.map((skill) => (
-          <div class="p-4 rounded-xl bg-surface-elevated border border-border hover:border-border-hover transition-colors duration-200">
-            <p class="text-xs font-medium text-accent uppercase tracking-wider mb-1.5">{skill.category}</p>
-            <p class="text-sm text-text-secondary">{skill.items}</p>
+    <a class="more-link" href="/blog">→ all {totalPosts} entries</a>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 class="section-title" id="work-title"><span class="slashes">//</span> SELECTED_WORK</h2>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card project-featured">
+        <div class="featured-main">
+          <span class="project-id">{featuredProject.id} · {featuredProject.stars}</span>
+          <h3 class="project-name">{featuredProject.name}</h3>
+          <p class="project-desc">{featuredProject.desc}</p>
+          <ul class="tag-list">
+            {featuredProject.tags.map((tag) => <li class="tag">{tag}</li>)}
+          </ul>
+        </div>
+
+        <dl class="featured-meta">
+          <div class="meta-row">
+            <dt>stars</dt>
+            <dd>{featuredProject.stars}</dd>
           </div>
-        ))}
-      </div>
-    </section>
+          <div class="meta-row">
+            <dt>stack</dt>
+            <dd>{featuredProject.stack}</dd>
+          </div>
+          <div class="meta-row">
+            <dt>repo</dt>
+            <dd>
+              <a class="project-link" href={featuredProject.repo} target="_blank" rel="noopener noreferrer"
+                >view repo<span class="sr-only"> (opens in a new tab)</span> ↗</a
+              >
+            </dd>
+          </div>
+        </dl>
+      </article>
 
-    <!-- ── Current Focus ── -->
-    <section class="max-w-3xl mx-auto px-6 pb-16">
-      <h2 class="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Current Focus
-      </h2>
-      <p class="text-text-secondary leading-relaxed">
-        Building autonomous AI agents with <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-hover transition-colors">Hermes Agent</a>. 
-        Exploring LLM tool calling, multi-agent orchestration, and developer tooling 
-        that makes AI genuinely useful in day-to-day engineering workflows.
-      </p>
-    </section>
-  </main>
+      {
+        shownProjects.map((project) => (
+          <article class="project-card">
+            <div>
+              <span class="project-id">
+                {project.id}
+                {project.stars ? ` · ${project.stars}` : ""}
+              </span>
+              <h3 class="project-name">{project.name}</h3>
+            </div>
+            <p class="project-desc">{project.desc}</p>
+            <ul class="tag-list">
+              {project.tags.map((tag) => (
+                <li class="tag">{tag}</li>
+              ))}
+            </ul>
+            <a class="project-link" href={project.repo} target="_blank" rel="noopener noreferrer"
+              >view repo<span class="sr-only"> (opens in a new tab)</span> ↗</a
+            >
+          </article>
+        ))
+      }
+    </div>
 
-  <Footer />
-</BaseLayout>
+    <a class="more-link" href="/projects">→ all five projects</a>
+  </section>
+</Base>

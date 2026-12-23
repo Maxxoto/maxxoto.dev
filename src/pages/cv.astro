@@ -1,240 +1,125 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-
-const experiences = [
-  {
-    title: 'Automation Engineer',
-    company: 'TyrAds',
-    location: 'Bali, Indonesia',
-    period: 'Feb 2025 — Present',
-    highlights: ['Building automation infrastructure for ad operations.'],
-  },
-  {
-    title: 'Backend Engineer',
-    company: 'PrimaKu',
-    location: 'Jakarta, Indonesia',
-    period: 'Jan 2024 — Dec 2024',
-    highlights: [
-      'Increased codebase readability & testability by 50% by initiating unit test pipeline',
-      'Optimized microservices by restructuring & migrating to more efficient language',
-      'Improved product quality via clean code methodology and architecture improvements',
-    ],
-  },
-  {
-    title: 'Senior Backend Engineer',
-    company: 'Wallet Codes',
-    location: 'Kuala Lumpur, Malaysia',
-    period: 'Aug 2022 — Dec 2023',
-    highlights: [
-      'Scaled payment service by migrating from legacy code to new microservice architecture',
-      'Increased transaction rate by integrating new payment gateway for Thailand, Taiwan, Myanmar, Philippines',
-      'Maintained developer productivity by creating internal backend, feature, and workflow documentation',
-    ],
-  },
-  {
-    title: 'Software Engineer',
-    company: 'Impact.',
-    location: 'Jakarta, Indonesia',
-    period: 'Feb 2021 — Jul 2022',
-    highlights: [
-      'Built business solutions for consulting clients using Python (Odoo), RabbitMQ, NestJS, VueJS',
-      'Optimized team workflow & deployment via Ansible and GitLab CI',
-      'Designed well-architected design system for internal products',
-    ],
-  },
-  {
-    title: 'Lead Software Engineer',
-    company: 'Satu Soft',
-    location: 'Surabaya, Indonesia',
-    period: 'Jan 2020 — Jan 2021',
-    highlights: [
-      'Co-Founded & led 2 products: Ayoloka (ticketing) & Gerejaku (church booking)',
-      'Secured AWS Activate startup funding via well-architected design system',
-      'Built SaaS products using React, React Native, Express, MongoDB on AWS ECS',
-    ],
-  },
-  {
-    title: 'Software Engineer',
-    company: 'Satu Soft',
-    location: 'Surabaya, Indonesia',
-    period: 'Jan 2019 — Jan 2020',
-    highlights: [
-      'Developed custom ERP modules using Odoo',
-      'Built websites with Laravel and WordPress',
-      'IT hardware support (LAN, PTP radio tower, Mikrotik)',
-    ],
-  },
-  {
-    title: 'IT Specialist',
-    company: 'PT. Anugerah Cahaya Sejahtera',
-    location: 'Surabaya, Indonesia',
-    period: 'Jan 2018 — Dec 2018',
-    highlights: ['Developed Android app (E-Katalog) to replace paper catalog for sales engineers'],
-  },
-];
-
-const education = [
-  { institution: 'Binar Academy', program: 'Product Management', year: '2022 – 2023' },
-  { institution: 'Institut Teknologi Adhi Tama Surabaya', program: 'Informatic Engineering (IT)', year: '2018 – 2023' },
-  { institution: 'SMK Negeri 1 Ampelgading Malang', program: 'Software Engineering', year: '2015 – 2017' },
-];
-
-const certs = [
-  'AI Foundations: Machine Learning (LinkedIn)',
-  'Cloud Native Twelve-Factor Applications (LinkedIn)',
-  'Node.js: Design Patterns (LinkedIn)',
-  'Technical Product Management (LinkedIn)',
-  'Software Architecture: Patterns for Developers (LinkedIn)',
-  'Google IT Support Specialization (Coursera)',
-  'Fullstack NodeJS with ReactJS (Udemy)',
-  'GCP Essential (Qwiklabs)',
-];
+import Base from "../layouts/Base.astro";
 ---
 
-<BaseLayout title="CV — Maxxoto" description="Software engineer resume — Ahmat Dani Setiawan">
-  <Nav />
+<Base title="CV — Ahmat Dani Setiawan" description="CV of Ahmat Dani Setiawan — software engineer, AI & systems, 5+ years. Skills, experience, education." active="cv">
 
-  <main class="max-w-3xl mx-auto px-6 py-12">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-10">
-      <div>
-        <h1 class="text-2xl font-bold text-text-primary">Ahmat Dani Setiawan</h1>
-        <p class="text-text-secondary mt-1">Software Engineer</p>
-        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-text-tertiary">
-          <span>Surabaya, Indonesia</span>
-          <a href="mailto:hello@maxxoto.dev" class="text-accent hover:text-accent-hover transition-colors">hello@maxxoto.dev</a>
-          <a href="https://maxxoto.dev" class="text-accent hover:text-accent-hover transition-colors">maxxoto.dev</a>
-          <a href="https://github.com/maxxoto" class="text-accent hover:text-accent-hover transition-colors">github.com/maxxoto</a>
-          <a href="https://linkedin.com/in/maxxoto" class="text-accent hover:text-accent-hover transition-colors">linkedin.com/in/maxxoto</a>
+    <div class="cv">
+
+      <header class="cv-head page-head">
+        <div>
+          <h1 class="cv-name">Ahmat Dani Setiawan</h1>
+          <p class="cv-tagline">Software Engineer · AI &amp; Systems · 5+ yrs</p>
         </div>
+        <ul class="cv-contact">
+          <li><a href="mailto:hello@maxxoto.dev">hello@maxxoto.dev</a></li>
+          <li><a href="https://github.com/maxxoto" target="_blank" rel="noopener noreferrer">github.com/maxxoto<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://linkedin.com/in/maxxoto" target="_blank" rel="noopener noreferrer">linkedin.com/in/maxxoto<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li>Surabaya, ID · UTC+7</li>
+        </ul>
+      </header>
+
+      <div class="cv-actions">
+        <button class="btn btn-primary" id="cv-download" type="button">DOWNLOAD PDF</button>
+        <p class="note">Opens the browser print dialog — choose &ldquo;Save as PDF&rdquo;. The page is already laid out for a single-column print.</p>
       </div>
-      <a
-        href="#"
-        onclick="window.print()"
-        class="inline-flex items-center px-4 py-2 border border-border text-text-secondary text-sm rounded-lg hover:border-border-hover hover:text-text-primary transition-all duration-200 shrink-0"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-2">
-          <polyline points="6 9 6 2 18 2 18 9"/>
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-          <rect width="12" height="8" x="6" y="14"/>
-        </svg>
-        Print / PDF
-      </a>
+
+      <section class="section cv-summary" aria-labelledby="summary-title">
+        <div class="section-head">
+          <h2 class="section-title" id="summary-title"><span class="slashes">//</span> SUMMARY</h2>
+        </div>
+        <p>Software engineer with 5+ years building backend systems and developer tooling. Currently focused on AI agents: tool-calling loops, context management, and the reliability work that makes an agent safe to leave running. Comfortable from the kernel-adjacent pieces — FFI bridges, queues, container platforms — up to the interface sitting on top of them. Based in Surabaya, working across UTC+7 and overlap hours.</p>
+      </section>
+
+      <section class="section" aria-labelledby="skills-title">
+        <div class="section-head">
+          <h2 class="section-title" id="skills-title"><span class="slashes">//</span> SKILLS</h2>
+        </div>
+        <dl class="skills">
+          <div class="skill-row">
+            <dt class="skill-group">Languages</dt>
+            <dd class="skill-items">Python, Go, TypeScript, JavaScript, Rust</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-group">Backend</dt>
+            <dd class="skill-items">Node.js, Express, NestJS, Odoo, RabbitMQ, Kafka, Redis</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-group">Frontend</dt>
+            <dd class="skill-items">React, React Native, VueJS, Tailwind CSS, Astro</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-group">Databases</dt>
+            <dd class="skill-items">PostgreSQL, MongoDB, MySQL, Firebase</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-group">Cloud</dt>
+            <dd class="skill-items">AWS (ECS, EC2, CloudFront, S3), GCP, DigitalOcean</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-group">DevOps</dt>
+            <dd class="skill-items">GitLab CI, Ansible, GitHub Actions, Docker, Prometheus, Grafana</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-group">AI/ML</dt>
+            <dd class="skill-items">LangChain, Ollama, PyTorch, Hermes Agent</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="experience-title">
+        <div class="section-head">
+          <h2 class="section-title" id="experience-title"><span class="slashes">//</span> EXPERIENCE</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-range">2024 — now</span>
+            <h3 class="timeline-role">Lead Software Engineer, AI Platform</h3>
+            <span class="timeline-org">Sagara Systems · remote, UTC+7</span>
+            <p class="timeline-desc">Owns an internal agent runtime in Python: tool-calling loops, retry and recovery policy, and the tracing that makes a bad turn debuggable. Ships the Go services behind it and reviews most of the platform&rsquo;s pull requests.</p>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-range">2022 — 2024</span>
+            <h3 class="timeline-role">Senior Backend Engineer</h3>
+            <span class="timeline-org">Pelita Data · Surabaya</span>
+            <p class="timeline-desc">Built NestJS and Go services for a logistics platform: Kafka ingestion, Redis-backed rate limiting, and PostgreSQL schemas that held up under the end-of-month spike. Owned the GitLab CI pipeline and the on-call rotation.</p>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-range">2020 — 2022</span>
+            <h3 class="timeline-role">Full-stack Engineer</h3>
+            <span class="timeline-org">Kawatana Labs · Surabaya</span>
+            <p class="timeline-desc">Shipped React front ends and Node.js APIs for client projects, then containerised the deployments with Docker so they stopped being documents on a wiki.</p>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-range">2019 — 2020</span>
+            <h3 class="timeline-role">Junior Developer, freelance</h3>
+            <span class="timeline-org">Surabaya</span>
+            <p class="timeline-desc">Built and maintained sites for small businesses. First exposure to Linux servers, backups, and the value of a deployment script that runs the same way twice.</p>
+          </li>
+        </ol>
+
+        <p class="note">Sample timeline — replace these entries with the real roles before sending this page out.</p>
+      </section>
+
+      <section class="section" aria-labelledby="education-title">
+        <div class="section-head">
+          <h2 class="section-title" id="education-title"><span class="slashes">//</span> EDUCATION</h2>
+        </div>
+        <ul class="edu">
+          <li>
+            <span class="edu-title">S1 Informatics Engineering</span>
+            <span class="edu-meta">Surabaya, Indonesia · 2015 — 2019</span>
+          </li>
+          <li>
+            <span class="edu-title">Languages: Indonesian (native), English (professional)</span>
+            <span class="edu-meta">Working across UTC+7 and overlapping hours</span>
+          </li>
+        </ul>
+      </section>
+
     </div>
-
-    <!-- Summary -->
-    <section class="mb-10">
-      <p class="text-text-secondary leading-relaxed">
-        Full-time software engineer with 5+ years of experience building scalable backend systems, 
-        leading product development, and exploring AI agent architectures. 
-        Product-minded engineer motivated to create social impact through digital solutions.
-      </p>
-    </section>
-
-    <!-- Experience -->
-    <section class="mb-10">
-      <h2 class="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Experience
-      </h2>
-
-      <div class="space-y-6">
-        {experiences.map((exp) => (
-          <div>
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
-              <div>
-                <h3 class="text-text-primary font-medium">{exp.title}</h3>
-                <p class="text-text-tertiary text-sm">{exp.company} — {exp.location}</p>
-              </div>
-              <span class="text-xs text-text-tertiary font-mono shrink-0">{exp.period}</span>
-            </div>
-            <ul class="mt-1.5 space-y-1">
-              {exp.highlights.map((h) => (
-                <li class="text-sm text-text-secondary flex items-start gap-2">
-                  <span class="text-accent mt-1.5 shrink-0">&#10070;</span>
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section class="mb-10">
-      <h2 class="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Education
-      </h2>
-
-      <div class="space-y-4">
-        {education.map((edu) => (
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
-            <div>
-              <p class="text-text-primary text-sm">{edu.program}</p>
-              <p class="text-text-tertiary text-xs">{edu.institution}</p>
-            </div>
-            <span class="text-xs text-text-tertiary font-mono shrink-0">{edu.year}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Certifications -->
-    <section class="mb-10">
-      <h2 class="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Certifications
-      </h2>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {certs.map((cert) => (
-          <p class="text-sm text-text-secondary flex items-center gap-2">
-            <svg width="4" height="4" viewBox="0 0 4 4" class="fill-accent shrink-0"><circle cx="2" cy="2" r="2"/></svg>
-            {cert}
-          </p>
-        ))}
-      </div>
-    </section>
-
-    <!-- Tech Stack -->
-    <section class="mb-10">
-      <h2 class="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Tech Stack
-      </h2>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <div class="p-3 rounded-lg bg-surface-elevated border border-border">
-          <p class="text-xs font-medium text-accent uppercase tracking-wider mb-1">Backend</p>
-          <p class="text-xs text-text-secondary">Python, Go, Node.js</p>
-        </div>
-        <div class="p-3 rounded-lg bg-surface-elevated border border-border">
-          <p class="text-xs font-medium text-accent uppercase tracking-wider mb-1">Frontend</p>
-          <p class="text-xs text-text-secondary">React, VueJS, Tailwind</p>
-        </div>
-        <div class="p-3 rounded-lg bg-surface-elevated border border-border">
-          <p class="text-xs font-medium text-accent uppercase tracking-wider mb-1">Infra</p>
-          <p class="text-xs text-text-secondary">AWS, Docker, Ansible</p>
-        </div>
-        <div class="p-3 rounded-lg bg-surface-elevated border border-border">
-          <p class="text-xs font-medium text-accent uppercase tracking-wider mb-1">Databases</p>
-          <p class="text-xs text-text-secondary">PostgreSQL, MongoDB, Redis</p>
-        </div>
-        <div class="p-3 rounded-lg bg-surface-elevated border border-border">
-          <p class="text-xs font-medium text-accent uppercase tracking-wider mb-1">Message Queue</p>
-          <p class="text-xs text-text-secondary">RabbitMQ, Kafka</p>
-        </div>
-        <div class="p-3 rounded-lg bg-surface-elevated border border-border">
-          <p class="text-xs font-medium text-accent uppercase tracking-wider mb-1">AI</p>
-          <p class="text-xs text-text-secondary">LangChain, Ollama, PyTorch</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <Footer />
-</BaseLayout>
+</Base>

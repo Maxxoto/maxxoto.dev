@@ -1,0 +1,2806 @@
+{
+ "$schema": "https://emdashcms.com/seed.schema.json",
+ "version": "1",
+ "meta": {
+  "name": "maxxoto.dev",
+  "description": "Portfolio, CV & daily dev log of Ahmat Dani Setiawan",
+  "author": "Ahmat Dani Setiawan"
+ },
+ "settings": {
+  "title": "maxxoto.dev",
+  "tagline": "Software Engineer · AI & Systems"
+ },
+ "collections": [
+  {
+   "slug": "posts",
+   "label": "Posts",
+   "labelSingular": "Post",
+   "urlPattern": "/blog/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "scheduling",
+    "search",
+    "seo"
+   ],
+   "commentsEnabled": false,
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "excerpt",
+     "label": "Excerpt",
+     "type": "text",
+     "searchable": true
+    },
+    {
+     "slug": "log_date",
+     "label": "Log date",
+     "type": "datetime",
+     "required": true
+    },
+    {
+     "slug": "featured_image",
+     "label": "Featured image",
+     "type": "image"
+    },
+    {
+     "slug": "content",
+     "label": "Content",
+     "type": "portableText",
+     "searchable": true
+    }
+   ]
+  },
+  {
+   "slug": "pages",
+   "label": "Pages",
+   "labelSingular": "Page",
+   "urlPattern": "/pages/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "search",
+    "seo"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "content",
+     "label": "Content",
+     "type": "portableText",
+     "searchable": true
+    }
+   ]
+  }
+ ],
+ "taxonomies": [
+  {
+   "name": "tag",
+   "label": "Tags",
+   "labelSingular": "Tag",
+   "hierarchical": false,
+   "collections": [
+    "posts"
+   ],
+   "terms": [
+    {
+     "slug": "agents",
+     "label": "agents"
+    },
+    {
+     "slug": "ai",
+     "label": "ai"
+    },
+    {
+     "slug": "ai-agents",
+     "label": "ai-agents"
+    },
+    {
+     "slug": "architecture",
+     "label": "architecture"
+    },
+    {
+     "slug": "astro",
+     "label": "astro"
+    },
+    {
+     "slug": "backend",
+     "label": "backend"
+    },
+    {
+     "slug": "ci",
+     "label": "ci"
+    },
+    {
+     "slug": "devops",
+     "label": "devops"
+    },
+    {
+     "slug": "emdash",
+     "label": "emdash"
+    },
+    {
+     "slug": "ffi",
+     "label": "ffi"
+    },
+    {
+     "slug": "go",
+     "label": "go"
+    },
+    {
+     "slug": "hermes",
+     "label": "hermes"
+    },
+    {
+     "slug": "hermes-agent",
+     "label": "hermes-agent"
+    },
+    {
+     "slug": "homelab",
+     "label": "homelab"
+    },
+    {
+     "slug": "langchain",
+     "label": "langchain"
+    },
+    {
+     "slug": "learning",
+     "label": "learning"
+    },
+    {
+     "slug": "machine-learning",
+     "label": "machine-learning"
+    },
+    {
+     "slug": "microservices",
+     "label": "microservices"
+    },
+    {
+     "slug": "node",
+     "label": "node"
+    },
+    {
+     "slug": "ops",
+     "label": "ops"
+    },
+    {
+     "slug": "rust",
+     "label": "rust"
+    },
+    {
+     "slug": "self-hosting",
+     "label": "self-hosting"
+    },
+    {
+     "slug": "services",
+     "label": "services"
+    },
+    {
+     "slug": "system-design",
+     "label": "system-design"
+    }
+   ]
+  }
+ ],
+ "content": {
+  "posts": [
+   {
+    "id": "real-building-microservices",
+    "slug": "building-microservices",
+    "status": "published",
+    "data": {
+     "title": "Building Microservices That Actually Scale",
+     "excerpt": "Lessons from migrating a payment service from a monolithic codebase to a microservice architecture handling 4 countries.",
+     "log_date": "2026-05-20T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "b1",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "After migrating a payment service from a legacy monolith to microservices at Wallet Codes, I learned some things the hard way. Here are the patterns that actually worked.",
+         "marks": [],
+         "_key": "b1s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b2",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Start with the Boundary, Not the Technology",
+         "marks": [],
+         "_key": "b2s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b3",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The biggest mistake teams make is choosing a tech stack before defining service boundaries. We spent two weeks on event storming and domain mapping before writing a single line of code — and it paid off.",
+         "marks": [],
+         "_key": "b3s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b4",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "A good service boundary answers:",
+         "marks": [],
+         "_key": "b4s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b5",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "What business capability does this own?",
+         "marks": [],
+         "_key": "b5s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b6",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "What data is it the source of truth for?",
+         "marks": [],
+         "_key": "b6s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b7",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "What happens if it goes down?",
+         "marks": [],
+         "_key": "b7s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b8",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The Database Per Service Rule",
+         "marks": [],
+         "_key": "b8s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b9",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Shared databases between services create hidden coupling. We enforced strict database isolation — each microservice owns its data and exposes it only through an API.",
+         "marks": [],
+         "_key": "b9s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b10",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "For the payment service, this meant:",
+         "marks": [],
+         "_key": "b10s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b11",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Transaction service",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b11s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — PostgreSQL, owns payment records",
+         "marks": [],
+         "_key": "b11s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b12",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Wallet service",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b12s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — Redis-backed for low-latency balance checks",
+         "marks": [],
+         "_key": "b12s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b13",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Notification service",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b13s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — simple PostgreSQL queue",
+         "marks": [],
+         "_key": "b13s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b14",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Async Communication with Guarantees",
+         "marks": [],
+         "_key": "b14s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b15",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "We used RabbitMQ with a dead letter exchange pattern. Every message that fails processing is routed to a DLQ with contextual metadata — service name, original payload, error reason, and timestamp. This made debugging cross-service failures tractable.",
+         "marks": [],
+         "_key": "b15s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b16",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Graceful Degradation",
+         "marks": [],
+         "_key": "b16s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b17",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Not every service needs to be up for the system to function. We defined three tiers:",
+         "marks": [],
+         "_key": "b17s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b18",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Critical path",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b18s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — transaction processing (must be up)",
+         "marks": [],
+         "_key": "b18s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b19",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Supporting",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b19s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — notification, reporting (can degrade)",
+         "marks": [],
+         "_key": "b19s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b20",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Best-effort",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b20s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — analytics, recommendation (can fail silently)",
+         "marks": [],
+         "_key": "b20s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b21",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Each service has a circuit breaker. If a downstream service is down, the upstream has a fallback — cached response, queued task, or degraded UI.",
+         "marks": [],
+         "_key": "b21s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b22",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "What I'd Do Differently",
+         "marks": [],
+         "_key": "b22s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b23",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Observability from day one",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b23s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — structured logging, metrics, and tracing should be non-negotiable from the first microservice, not retrofitted",
+         "marks": [],
+         "_key": "b23s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b24",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Fewer services",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b24s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — start with 2-3 coarse-grained services, split later when the boundary is proven",
+         "marks": [],
+         "_key": "b24s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b25",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Contract testing",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b25s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — Pact-style consumer-driven contracts catch breaking changes before deployment",
+         "marks": [],
+         "_key": "b25s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b26",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Microservices aren't the right choice for every project. But when you genuinely need independent deployability and team autonomy, the patterns above keep things from turning into a distributed monolith.",
+         "marks": [],
+         "_key": "b26s0e"
+        }
+       ],
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "architecture",
+      "microservices",
+      "backend",
+      "system-design"
+     ]
+    }
+   },
+   {
+    "id": "real-from-andrew-ng-to-nova-ai",
+    "slug": "from-andrew-ng-to-nova-ai",
+    "status": "published",
+    "data": {
+     "title": "From Andrew Ng to Building My Own AI Agent: A Learning Journey",
+     "excerpt": "How I went from Coursera's ML course to building nova-ai — a pure Python agentic framework that taught me how LLMs actually work under the hood.",
+     "log_date": "2026-04-15T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "b1",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Every software engineer hits a point where they want to understand AI beyond just calling an API. This is the story of how I went from Andrew Ng's Machine Learning course on Coursera to building my own agentic AI framework from scratch.",
+         "marks": [],
+         "_key": "b1s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b2",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The Foundation: Andrew Ng's ML Course",
+         "marks": [],
+         "_key": "b2s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b3",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "I started with Andrew Ng's classic Machine Learning course on Coursera. If you haven't taken it — it's the gold standard for building intuition.",
+         "marks": [],
+         "_key": "b3s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b4",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The course covers:",
+         "marks": [],
+         "_key": "b4s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b5",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Linear & Logistic Regression",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b5s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — the statistical backbone of prediction",
+         "marks": [],
+         "_key": "b5s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b6",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Neural Networks",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b6s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — forward prop, backprop, the math behind the magic",
+         "marks": [],
+         "_key": "b6s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b7",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "SVMs, Clustering, PCA",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b7s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — the classical ML toolkit",
+         "marks": [],
+         "_key": "b7s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b8",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Bias/Variance, Regularization",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b8s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — why models fail and how to fix them",
+         "marks": [],
+         "_key": "b8s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b9",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "What I loved most was the focus on intuition over math porn. You understand *why* gradient descent works before you touch a single derivative.",
+         "marks": [],
+         "_key": "b9s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b10",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The assignments were in Octave/MATLAB, which felt dated at first, but honestly — working in a low-level environment forced me to implement matrix operations by hand. No ",
+         "marks": [],
+         "_key": "b10s1a"
+        },
+        {
+         "_type": "span",
+         "text": "sklearn.linear_model.LinearRegression",
+         "marks": [
+          "code"
+         ],
+         "_key": "b10s1b"
+        },
+        {
+         "_type": "span",
+         "text": " magic. You build it.",
+         "marks": [],
+         "_key": "b10s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b11",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Practical ML: My Research Repo",
+         "marks": [],
+         "_key": "b11s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b12",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "During and after the course, I started logging experiments in my ",
+         "marks": [],
+         "_key": "b12s1a"
+        },
+        {
+         "_type": "span",
+         "text": "ml-research",
+         "marks": [
+          "link1"
+         ],
+         "_key": "b12s1d"
+        },
+        {
+         "_type": "span",
+         "text": " repo. It's not polished — it's a messy collection of Jupyter notebooks where I tried things, broke things, and slowly built intuition.",
+         "marks": [],
+         "_key": "b12s1e"
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "link1",
+         "_type": "link",
+         "href": "https://github.com/maxxoto/ml-research"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "b13",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The most valuable part? Writing models from scratch before using frameworks. Implementing a neural net with nothing but NumPy teaches you more than a week of fastai tutorials.",
+         "marks": [],
+         "_key": "b13s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b14",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Then Came LLMs",
+         "marks": [],
+         "_key": "b14s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b15",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "After classical ML, I hit the LLM wall. Suddenly everything was \"prompts\" and \"agents\" and \"chains.\" I knew:",
+         "marks": [],
+         "_key": "b15s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b16",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Transformers existed",
+         "marks": [],
+         "_key": "b16s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b17",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Attention is all you need",
+         "marks": [],
+         "_key": "b17s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b18",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "GPT models were massive",
+         "marks": [],
+         "_key": "b18s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b19",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "But LangChain felt like magic. Too much magic.",
+         "marks": [],
+         "_key": "b19s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b20",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "I'd call ",
+         "marks": [],
+         "_key": "b20s1a"
+        },
+        {
+         "_type": "span",
+         "text": "chain.invoke()",
+         "marks": [
+          "code"
+         ],
+         "_key": "b20s1b"
+        },
+        {
+         "_type": "span",
+         "text": " and get an answer, but I had no idea what actually happened. Was it calling the LLM once? Five times? What was the prompt template doing? Where was the state?",
+         "marks": [],
+         "_key": "b20s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b21",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Building nova-ai: Learning by Doing",
+         "marks": [],
+         "_key": "b21s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b22",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "That's when I started ",
+         "marks": [],
+         "_key": "b22s1a"
+        },
+        {
+         "_type": "span",
+         "text": "nova-ai",
+         "marks": [
+          "link1"
+         ],
+         "_key": "b22s1d"
+        },
+        {
+         "_type": "span",
+         "text": ". The rule was simple: ",
+         "marks": [],
+         "_key": "b22s2a"
+        },
+        {
+         "_type": "span",
+         "text": "no frameworks",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b22s2c"
+        },
+        {
+         "_type": "span",
+         "text": ". Pure Python. Understand everything.",
+         "marks": [],
+         "_key": "b22s2e"
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "link1",
+         "_type": "link",
+         "href": "https://github.com/maxxoto/nova-ai"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "b23",
+       "style": "h3",
+       "children": [
+        {
+         "_type": "span",
+         "text": "What I Built",
+         "marks": [],
+         "_key": "b23s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b24",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The repo is an agentic AI framework that implements:",
+         "marks": [],
+         "_key": "b24s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b25",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "LLM Tool Calling",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b25s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — parsing function schemas, sending them to the model, interpreting the response, executing tools, feeding results back. The core loop.",
+         "marks": [],
+         "_key": "b25s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b26",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Reasoning Loops",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b26s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — the agent doesn't just answer once. It thinks, acts, observes, and iterates. I implemented ReAct-style reasoning manually to understand prompt construction around tool use.",
+         "marks": [],
+         "_key": "b26s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b27",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "State Management",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b27s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — conversations have context, tools have results, agents have history. Managing this without LangChain's built-in memory classes taught me exactly what abstractions are useful and which ones are bloat.",
+         "marks": [],
+         "_key": "b27s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b28",
+       "style": "h3",
+       "children": [
+        {
+         "_type": "span",
+         "text": "What I Learned",
+         "marks": [],
+         "_key": "b28s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b29",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "LangChain makes sense now.",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b29s1c"
+        },
+        {
+         "_type": "span",
+         "text": " After re-implementing the core patterns: ",
+         "marks": [],
+         "_key": "b29s2a"
+        },
+        {
+         "_type": "span",
+         "text": "Chain",
+         "marks": [
+          "code"
+         ],
+         "_key": "b29s2b"
+        },
+        {
+         "_type": "span",
+         "text": ", ",
+         "marks": [],
+         "_key": "b29s3a"
+        },
+        {
+         "_type": "span",
+         "text": "Tool",
+         "marks": [
+          "code"
+         ],
+         "_key": "b29s3b"
+        },
+        {
+         "_type": "span",
+         "text": ", ",
+         "marks": [],
+         "_key": "b29s4a"
+        },
+        {
+         "_type": "span",
+         "text": "Agent",
+         "marks": [
+          "code"
+         ],
+         "_key": "b29s4b"
+        },
+        {
+         "_type": "span",
+         "text": ", ",
+         "marks": [],
+         "_key": "b29s5a"
+        },
+        {
+         "_type": "span",
+         "text": "Memory",
+         "marks": [
+          "code"
+         ],
+         "_key": "b29s5b"
+        },
+        {
+         "_type": "span",
+         "text": " — I understand exactly why those abstractions exist and when to use them.",
+         "marks": [],
+         "_key": "b29s5e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b30",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "LangGraph clicked.",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b30s1c"
+        },
+        {
+         "_type": "span",
+         "text": " Graph-based state machines for agent workflows became obvious once I'd built a linear agent and hit its limitations. Branching, looping, parallel tool calls — you need a graph.",
+         "marks": [],
+         "_key": "b30s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b31",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The agentic loop is simple in concept, hard in practice:",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b31s1c"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "code",
+       "_key": "b32",
+       "language": "text",
+       "code": "User Input → LLM thinks → decides tool → calls tool → observes result → LLM thinks again → responds"
+      },
+      {
+       "_type": "block",
+       "_key": "b33",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The complexity is in the edges: error handling, retries, token limits, context window management, and making the LLM actually *use* the right tool at the right time.",
+         "marks": [],
+         "_key": "b33s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b34",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Where I Am Now",
+         "marks": [],
+         "_key": "b34s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b35",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "I'm comfortable with the full stack now:",
+         "marks": [],
+         "_key": "b35s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b36",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Classical ML fundamentals (thanks, Andrew)",
+         "marks": [],
+         "_key": "b36s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b37",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "LLM prompting and function calling",
+         "marks": [],
+         "_key": "b37s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b38",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Agent architectures (ReAct, plan-and-execute, multi-agent)",
+         "marks": [],
+         "_key": "b38s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b39",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "When to use LangChain/LangGraph vs raw Python",
+         "marks": [],
+         "_key": "b39s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b40",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "My current focus with ",
+         "marks": [],
+         "_key": "b40s1a"
+        },
+        {
+         "_type": "span",
+         "text": "Hermes Agent",
+         "marks": [
+          "link1"
+         ],
+         "_key": "b40s1d"
+        },
+        {
+         "_type": "span",
+         "text": " builds on all of this — multi-agent orchestration, skill systems, and tool execution at scale.",
+         "marks": [],
+         "_key": "b40s1e"
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "link1",
+         "_type": "link",
+         "href": "https://github.com/NousResearch/hermes-agent"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "b41",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Advice for Engineers Starting Their AI Journey",
+         "marks": [],
+         "_key": "b41s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b42",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Start with Andrew Ng's course.",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b42s1c"
+        },
+        {
+         "_type": "span",
+         "text": " It's free, it's thorough, and the intuition sticks.",
+         "marks": [],
+         "_key": "b42s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b43",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Build one thing from scratch.",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b43s1c"
+        },
+        {
+         "_type": "span",
+         "text": " Implement a simple RAG pipeline without LangChain. Build an agent loop without a framework. You'll understand the tools 10x better afterward.",
+         "marks": [],
+         "_key": "b43s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b44",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Read source code.",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b44s1c"
+        },
+        {
+         "_type": "span",
+         "text": " LangChain's source is surprisingly readable. So is Hermes'. Reading real production agent code teaches you things no tutorial will.",
+         "marks": [],
+         "_key": "b44s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b45",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Ship something.",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b45s1c"
+        },
+        {
+         "_type": "span",
+         "text": " Even if it's a broken Jupyter notebook. The learning happens when you hit errors, not when things work perfectly.",
+         "marks": [],
+         "_key": "b45s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b46",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The field moves fast. But the fundamentals don't change.",
+         "marks": [],
+         "_key": "b46s0e"
+        }
+       ],
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "machine-learning",
+      "ai-agents",
+      "langchain",
+      "learning"
+     ]
+    }
+   },
+   {
+    "id": "real-setting-up-hermes-agent",
+    "slug": "setting-up-hermes-agent",
+    "status": "published",
+    "data": {
+     "title": "Setting Up a Personal AI Agent with Hermes",
+     "excerpt": "A practical walkthrough on running your own open-source AI agent on a homelab — from installation to Telegram integration.",
+     "log_date": "2026-06-18T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "b1",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "I've been running ",
+         "marks": [],
+         "_key": "b1s1a"
+        },
+        {
+         "_type": "span",
+         "text": "Hermes Agent",
+         "marks": [
+          "link1"
+         ],
+         "_key": "b1s1d"
+        },
+        {
+         "_type": "span",
+         "text": " on my homelab for a few months now. Here's what I've learned about setting it up, configuring it for real-world use, and connecting it to Telegram.",
+         "marks": [],
+         "_key": "b1s1e"
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "link1",
+         "_type": "link",
+         "href": "https://github.com/NousResearch/hermes-agent"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "b2",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Why Hermes?",
+         "marks": [],
+         "_key": "b2s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b3",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Most AI coding tools are closed-source, tied to a specific IDE, or require sending your code to a third-party API. Hermes is different:",
+         "marks": [],
+         "_key": "b3s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b4",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Open source",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b4s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — MIT license, runs entirely on your hardware",
+         "marks": [],
+         "_key": "b4s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b5",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Platform-agnostic",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b5s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — CLI, Telegram, Discord, or API server",
+         "marks": [],
+         "_key": "b5s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b6",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Provider-agnostic",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b6s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — swap between OpenRouter, Anthropic, OpenAI, local models",
+         "marks": [],
+         "_key": "b6s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b7",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Extensible",
+         "marks": [
+          "strong"
+         ],
+         "_key": "b7s1c"
+        },
+        {
+         "_type": "span",
+         "text": " — skills, plugins, MCP servers, custom tools",
+         "marks": [],
+         "_key": "b7s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b8",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Installation",
+         "marks": [],
+         "_key": "b8s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b9",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Getting started is straightforward:",
+         "marks": [],
+         "_key": "b9s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "code",
+       "_key": "b10",
+       "language": "bash",
+       "code": "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"
+      },
+      {
+       "_type": "block",
+       "_key": "b11",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "This sets up everything in ",
+         "marks": [],
+         "_key": "b11s1a"
+        },
+        {
+         "_type": "span",
+         "text": "~/.hermes/",
+         "marks": [
+          "code"
+         ],
+         "_key": "b11s1b"
+        },
+        {
+         "_type": "span",
+         "text": " — config, skills, and a Python virtual environment.",
+         "marks": [],
+         "_key": "b11s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b12",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Configuration",
+         "marks": [],
+         "_key": "b12s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b13",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "After installation, run the setup wizard:",
+         "marks": [],
+         "_key": "b13s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "code",
+       "_key": "b14",
+       "language": "bash",
+       "code": "hermes setup"
+      },
+      {
+       "_type": "block",
+       "_key": "b15",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "You'll be prompted to choose:",
+         "marks": [],
+         "_key": "b15s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b16",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "A model provider (I use OpenRouter)",
+         "marks": [],
+         "_key": "b16s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b17",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "A terminal backend (local is fine for a homelab)",
+         "marks": [],
+         "_key": "b17s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b18",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Gateway platforms (Telegram, if you want mobile access)",
+         "marks": [],
+         "_key": "b18s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b19",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Telegram Setup",
+         "marks": [],
+         "_key": "b19s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b20",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Connecting Hermes to Telegram gives you an AI assistant in your pocket:",
+         "marks": [],
+         "_key": "b20s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b21",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Create a bot via ",
+         "marks": [],
+         "_key": "b21s1a"
+        },
+        {
+         "_type": "span",
+         "text": "@BotFather",
+         "marks": [
+          "link1"
+         ],
+         "_key": "b21s1d"
+        },
+        {
+         "_type": "span",
+         "text": " and get your token",
+         "marks": [],
+         "_key": "b21s1e"
+        }
+       ],
+       "markDefs": [
+        {
+         "_key": "link1",
+         "_type": "link",
+         "href": "https://t.me/botfather"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "b22",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Add the token to ",
+         "marks": [],
+         "_key": "b22s1a"
+        },
+        {
+         "_type": "span",
+         "text": "~/.hermes/.env",
+         "marks": [
+          "code"
+         ],
+         "_key": "b22s1b"
+        },
+        {
+         "_type": "span",
+         "text": ":",
+         "marks": [],
+         "_key": "b22s1e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "code",
+       "_key": "b23",
+       "language": "ini",
+       "code": "TELEGRAM_BOT_TOKEN=123456..."
+      },
+      {
+       "_type": "block",
+       "_key": "b24",
+       "style": "normal",
+       "listItem": "number",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Start the gateway:",
+         "marks": [],
+         "_key": "b24s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "code",
+       "_key": "b25",
+       "language": "bash",
+       "code": "hermes gateway start"
+      },
+      {
+       "_type": "block",
+       "_key": "b26",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "That's it. You can now message your bot and get responses from Hermes.",
+         "marks": [],
+         "_key": "b26s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b27",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Skills & Memory",
+         "marks": [],
+         "_key": "b27s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b28",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Where Hermes really shines is its skill system. Skills are reusable procedures that the agent loads into context when relevant. You can create your own:",
+         "marks": [],
+         "_key": "b28s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "code",
+       "_key": "b29",
+       "language": "bash",
+       "code": "hermes skills create my-deploy-workflow"
+      },
+      {
+       "_type": "block",
+       "_key": "b30",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Memory persists across sessions — Hermes remembers your preferences, project conventions, and past decisions. No more repeating yourself every conversation.",
+         "marks": [],
+         "_key": "b30s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b31",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Running on a Homelab",
+         "marks": [],
+         "_key": "b31s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b32",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "My setup uses a Linux server on my local network. Key tips:",
+         "marks": [],
+         "_key": "b32s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b33",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Run the gateway as a systemd service for auto-restart",
+         "marks": [],
+         "_key": "b33s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b34",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Enable systemd user linger so it survives SSH logout",
+         "marks": [],
+         "_key": "b34s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b35",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "text": "Use a custom Omniroute provider for local model inference",
+         "marks": [],
+         "_key": "b35s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b36",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "What's Next",
+         "marks": [],
+         "_key": "b36s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b37",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "I'm currently exploring multi-agent orchestration — spawning specialized sub-agents for code review, research, and system administration tasks. The goal is a team of AI agents that work together on complex engineering workflows.",
+         "marks": [],
+         "_key": "b37s0e"
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "b38",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "More on that in a future post.",
+         "marks": [],
+         "_key": "b38s0e"
+        }
+       ],
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "hermes-agent",
+      "ai",
+      "homelab",
+      "self-hosting"
+     ]
+    }
+   },
+   {
+    "id": "design-day-47-teaching-my-agent-to-whisper-back",
+    "slug": "day-47-teaching-my-agent-to-whisper-back",
+    "status": "published",
+    "data": {
+     "title": "Day 47: teaching my agent to whisper back",
+     "excerpt": "Give the agent a second, smaller channel for its own loop: what the whisper is, why it is not a prompt, and the two things that broke on the way.",
+     "log_date": "2026-12-22T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The agent had been talking to itself for weeks. Every retry appended another full transcript, and by turn nine the context was mostly its own apologies. Today I gave it a second, much smaller channel — a whisper — and it stopped shouting.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "the loop that only knew how to shout",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "nova-ai’s tool-calling loop is one while loop with a single rule: the model may call a tool, or it may speak. Everything that goes wrong in between — a timeout, a payload that parses into the wrong shape, an empty result that looks like success — ends up in the same place: another turn with a longer prompt.",
+         "marks": [],
+         "_key": "d2_0"
+        }
+       ],
+       "_key": "d2",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "That works until it doesn’t. On a twelve-turn run the prompt reaches 40k tokens and the model’s attention slides toward its own earlier guesses. Day 44 was three days of debugging a bug that turned out to be the agent confidently re-running a command it had already run successfully.",
+         "marks": [],
+         "_key": "d3_0"
+        }
+       ],
+       "_key": "d3",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "a whisper is not a prompt",
+         "marks": [],
+         "_key": "d4_0"
+        }
+       ],
+       "_key": "d4",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "So I added a whisper channel: a short structured note the runtime writes for itself, visible to the model on the next turn only. Not a prompt — no instructions, no persona, no history. Just facts: which tool ran, how long it took, whether the result came back empty.",
+         "marks": [],
+         "_key": "d5_0"
+        }
+       ],
+       "_key": "d5",
+       "markDefs": []
+      },
+      {
+       "_type": "code",
+       "language": "python",
+       "code": "# day 47 — one line per turn, or nothing\ndef whisper(state: State) -> str | None:\n    last = state.last_result\n    if last is None:\n        return None\n    if last.empty:\n        return f\"{last.tool} returned nothing in {last.ms}ms\"\n    if last.retries:\n        return f\"{last.tool} failed {last.retries}x, then ok\"\n    if state.turns >= state.limit - 2:\n        return f\"{state.turns}/{state.limit} turns used\"\n    return None",
+       "_key": "d6"
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "The loop itself does not change. It calls whisper(state) before the model does, and passes whatever comes back as one extra line at the top of the turn. When it returns None the model behaves exactly as it did before, so the whole thing is easy to back out.",
+         "marks": [],
+         "_key": "d7_0"
+        }
+       ],
+       "_key": "d7",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "It costs twelve tokens per turn. That is the entire budget.",
+         "marks": [],
+         "_key": "d8_0"
+        }
+       ],
+       "_key": "d8",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "text": "what i kept",
+         "marks": [],
+         "_key": "d9_0"
+        }
+       ],
+       "_key": "d9",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Two things broke on the way. The first whisper was too good: if the note said retry, the model treated it as an order. I now strip every verb that sounds like a suggestion and leave only counts, durations and booleans. The second is that my retry budget was counting whispers as turns, so the loop gave up early and blamed the tool.",
+         "marks": [],
+         "_key": "d10_0"
+        }
+       ],
+       "_key": "d10",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "text": "I stopped trying to make the agent smarter. The context was never the problem — the shape of it was.",
+         "marks": [],
+         "_key": "d11_0"
+        }
+       ],
+       "_key": "d11",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Whisper now fires on three events and nothing else: an empty tool result, a retry, and the turn limit approaching. The 40k-token transcripts are gone, and runs that used to stall at turn nine finish in five.",
+         "marks": [],
+         "_key": "d12_0"
+        }
+       ],
+       "_key": "d12",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Day 48 is about the retry budget, which is a less interesting problem and probably the one that matters. If you are building something similar: the trick is not the whisper. It is deciding what deserves to be said at all.",
+         "marks": [],
+         "_key": "d13_0"
+        }
+       ],
+       "_key": "d13",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "hermes",
+      "agents"
+     ]
+    }
+   },
+   {
+    "id": "design-rust-ffi-but-make-it-node",
+    "slug": "rust-ffi-but-make-it-node",
+    "status": "published",
+    "data": {
+     "title": "Rust FFI, but make it Node",
+     "excerpt": "Neon-bindings, native addons, and what it takes to call Rust from JavaScript without a build step that fights you.",
+     "log_date": "2026-12-18T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Neon-bindings, native addons, and what it takes to call Rust from JavaScript without a build step that fights you.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Full entry coming soon. This row is part of the design seed and will be replaced with the real write-up.",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "rust",
+      "node",
+      "ffi"
+     ]
+    }
+   },
+   {
+    "id": "design-why-i-moved-my-blog-into-a-database",
+    "slug": "why-i-moved-my-blog-into-a-database",
+    "status": "published",
+    "data": {
+     "title": "Why I moved my blog into a database",
+     "excerpt": "Static markdown served me for a year. Here is what pushed me to EmDash, SQLite and live content collections.",
+     "log_date": "2026-12-14T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Static markdown served me for a year. Here is what pushed me to EmDash, SQLite and live content collections.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Full entry coming soon. This row is part of the design seed and will be replaced with the real write-up.",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "emdash",
+      "astro"
+     ]
+    }
+   },
+   {
+    "id": "design-day-44-the-tool-call-that-lied-about-succeeding",
+    "slug": "day-44-the-tool-call-that-lied-about-succeeding",
+    "status": "published",
+    "data": {
+     "title": "Day 44: the tool call that lied about succeeding",
+     "excerpt": "A tool returned exit 0 with an empty stdout. The agent trusted it for three days. Now every result gets validated.",
+     "log_date": "2026-12-10T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "A tool returned exit 0 with an empty stdout. The agent trusted it for three days. Now every result gets validated.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Full entry coming soon. This row is part of the design seed and will be replaced with the real write-up.",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "hermes",
+      "agents"
+     ]
+    }
+   },
+   {
+    "id": "design-a-go-service-that-refuses-to-panic",
+    "slug": "a-go-service-that-refuses-to-panic",
+    "status": "published",
+    "data": {
+     "title": "A Go service that refuses to panic",
+     "excerpt": "Recover middleware, context deadlines, and the rules that keep a small service predictable under load.",
+     "log_date": "2026-12-05T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Recover middleware, context deadlines, and the rules that keep a small service predictable under load.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Full entry coming soon. This row is part of the design seed and will be replaced with the real write-up.",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "go",
+      "services"
+     ]
+    }
+   },
+   {
+    "id": "design-ssd-died-at-0213-the-homelab-survived",
+    "slug": "ssd-died-at-0213-the-homelab-survived",
+    "status": "published",
+    "data": {
+     "title": "SSD died at 02:13, the homelab survived",
+     "excerpt": "ZFS, nightly restores and the checklist that turned a dead drive into a boring morning.",
+     "log_date": "2026-11-28T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "ZFS, nightly restores and the checklist that turned a dead drive into a boring morning.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Full entry coming soon. This row is part of the design seed and will be replaced with the real write-up.",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "homelab",
+      "ops"
+     ]
+    }
+   },
+   {
+    "id": "design-cutting-ci-from-14-minutes-to-4",
+    "slug": "cutting-ci-from-14-minutes-to-4",
+    "status": "published",
+    "data": {
+     "title": "Cutting CI from 14 minutes to 4",
+     "excerpt": "Cache keys, Docker layers and parallelism: the boring changes that made the pipeline fast again.",
+     "log_date": "2026-11-24T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Cache keys, Docker layers and parallelism: the boring changes that made the pipeline fast again.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Full entry coming soon. This row is part of the design seed and will be replaced with the real write-up.",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "ci",
+      "devops"
+     ]
+    }
+   },
+   {
+    "id": "design-my-homelab-is-three-refurbished-mini-pcs",
+    "slug": "my-homelab-is-three-refurbished-mini-pcs",
+    "status": "published",
+    "data": {
+     "title": "My homelab is three refurbished mini PCs",
+     "excerpt": "Proxmox cluster on second-hand hardware: what it costs, what it runs, and what breaks.",
+     "log_date": "2026-11-20T09:00:00.000Z",
+     "content": [
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Proxmox cluster on second-hand hardware: what it costs, what it runs, and what breaks.",
+         "marks": [],
+         "_key": "d0_0"
+        }
+       ],
+       "_key": "d0",
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "text": "Full entry coming soon. This row is part of the design seed and will be replaced with the real write-up.",
+         "marks": [],
+         "_key": "d1_0"
+        }
+       ],
+       "_key": "d1",
+       "markDefs": []
+      }
+     ]
+    },
+    "taxonomies": {
+     "tag": [
+      "homelab"
+     ]
+    }
+   }
+  ],
+  "pages": []
+ }
+}

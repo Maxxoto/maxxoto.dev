@@ -1,59 +1,126 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
+import Base from "../../layouts/Base.astro";
+import { loadPosts } from "../../utils/posts";
+import { getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
 
-export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+const rawSlug = Astro.params.slug ?? "";
+let slug = rawSlug;
+try {
+  slug = decodeURIComponent(rawSlug);
+} catch {
+  slug = rawSlug;
 }
 
-const { post } = Astro.props;
-const { Content, headings } = await render(post);
-const { title, description, pubDate, tags } = post.data;
+const { entry, cacheHint } = await getEmDashEntry("posts", slug);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!entry) {
+  return Astro.rewrite("/404");
+}
+
+const data: any = entry.data ?? {};
+const title = String(data.title ?? "Untitled");
+const excerpt = String(data.excerpt ?? "");
+const publishedAt: Date | null = data.log_date ?? data.publishedAt ?? data.createdAt ?? null;
+const dateISO = publishedAt ? new Date(publishedAt).toISOString().slice(0, 10) : "";
+
+const { posts } = await loadPosts(100);
+const index = posts.findIndex((p) => p.slug === slug);
+const current = posts[index];
+const newer = index > 0 ? posts[index - 1] : null;
+const older = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null;
+const minutes = current?.minutes ?? 1;
+const tagsLine = current?.tagsLine ?? "#devlog";
 ---
 
-<BaseLayout title={`${title} — Maxxoto`} description={description}>
-  <Nav />
+<Base title={`${title} — dev_log · Maxxoto`} description={excerpt || title} active="dev_log">
+  <article class="post">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <span aria-hidden="true">~/</span>
+        <a href="/blog">devlog</a>
+        <span aria-hidden="true">/</span>
+        <span class="crumb-current">{slug}.md</span>
+      </nav>
 
-  <main class="max-w-3xl mx-auto px-6 py-12">
-    <article>
-      <header class="mb-8">
-        <div class="flex flex-wrap items-center gap-3 mb-4">
-          <time class="text-xs text-text-tertiary font-mono" datetime={pubDate.toISOString()}>
-            {pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </time>
-          {tags && tags.length > 0 && (
-            <div class="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-accent-muted text-accent font-medium">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-        <h1 class="text-2xl font-bold text-text-primary tracking-tight">{title}</h1>
-      </header>
+      <h1 class="post-title">{title}</h1>
+      <p class="post-meta">{dateISO} · {minutes} min · {tagsLine}</p>
+    </header>
 
-      <div class="prose">
-        <Content />
+    <div class="post-layout">
+      <div class="prose" id="post-body">
+        <PortableText value={data.content ?? []} />
       </div>
-    </article>
 
-    <div class="mt-12 pt-8 border-t border-border">
-      <a
-        href="/blog"
-        class="text-sm text-text-tertiary hover:text-text-secondary transition-colors duration-200"
-      >
-        &#8592; Back to blog
-      </a>
+      <aside class="toc" aria-labelledby="toc-title" id="toc" hidden>
+        <h2 class="toc-title" id="toc-title">contents</h2>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
     </div>
-  </main>
 
-  <Footer />
-</BaseLayout>
+    <nav class="pager" aria-label="Post navigation">
+      {
+        older ? (
+          <a class="pager-link" href={`/blog/${older.slug}`}>
+            <span class="pager-label">← prev</span>
+            <span class="pager-title">{older.title}</span>
+          </a>
+        ) : (
+          <a class="pager-link" href="/blog">
+            <span class="pager-label">← index</span>
+            <span class="pager-title">all entries</span>
+          </a>
+        )
+      }
+      {
+        newer ? (
+          <a class="pager-link pager-link--next" href={`/blog/${newer.slug}`}>
+            <span class="pager-label">next →</span>
+            <span class="pager-title">{newer.title}</span>
+          </a>
+        ) : (
+          <a class="pager-link pager-link--next" href="/blog">
+            <span class="pager-label">index →</span>
+            <span class="pager-title">all entries</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+
+  <script is:inline>
+    (function () {
+      var prose = document.getElementById("post-body");
+      var toc = document.getElementById("toc");
+      var list = document.getElementById("toc-list");
+      if (!prose || !toc || !list) return;
+      var heads = prose.querySelectorAll("h2");
+      function slug(text) {
+        return (
+          text
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9\s-]/g, "")
+            .replace(/\s+/g, "-")
+            .replace(/-+/g, "-")
+            .slice(0, 48) || "section"
+        );
+      }
+      if (!heads.length) return;
+      var used = {};
+      Array.prototype.forEach.call(heads, function (h) {
+        var id = h.id || slug(h.textContent || "");
+        if (used[id]) id = id + "-" + Object.keys(used).length;
+        used[id] = true;
+        h.id = id;
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + id;
+        a.textContent = (h.textContent || "").trim();
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      toc.hidden = false;
+    })();
+  </script>
+</Base>

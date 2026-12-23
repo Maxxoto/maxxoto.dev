@@ -1,0 +1,139 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  active?: "home" | "dev_log" | "cv" | "projects";
+}
+
+const { title, description, active = "home" } = Astro.props;
+
+const nav = [
+  { href: "/", key: "home", label: "home" },
+  { href: "/blog", key: "dev_log", label: "dev_log" },
+  { href: "/cv", key: "cv", label: "cv" },
+  { href: "/projects", key: "projects", label: "projects" },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050b17" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="maxxoto.dev — dev_log" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <script is:inline>
+      try {
+        document.documentElement.setAttribute(
+          "data-theme",
+          localStorage.getItem("maxxoto.theme") === "light" ? "light" : "dark",
+        );
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <div class="status-strip">
+          <span>NODE: SURABAYA · UTC+7 · -7.25, 112.75</span>
+          <span>STATUS: <span class="online">ONLINE</span> · v1.0</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="wordmark" href="/">MAXXOTO<span class="slash">//</span>DEV</a>
+
+          <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+              {
+                nav.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class={item.key === active ? "is-active" : undefined}
+                      aria-current={item.key === active ? "page" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="nav-actions">
+            <button
+              class="btn"
+              id="theme-toggle"
+              type="button"
+              aria-label="Switch to light theme"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">◐</span> THEME
+            </button>
+            <button
+              class="btn nav-toggle"
+              id="nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nav-menu"
+              aria-label="Toggle navigation menu"
+            >
+              <svg
+                class="od-icon od-icon--md"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="square"
+                ><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+              >
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p class="footer-eof">EOF · maxxoto.dev · 2026</p>
+        <ul class="footer-links">
+          <li>
+            <a href="https://github.com/maxxoto" target="_blank" rel="noopener noreferrer"
+              >github<span class="sr-only"> (opens in a new tab)</span></a
+            >
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/maxxoto" target="_blank" rel="noopener noreferrer"
+              >linkedin<span class="sr-only"> (opens in a new tab)</span></a
+            >
+          </li>
+          <li><a href="mailto:hello@maxxoto.dev">mail</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script is:inline src="/site.js" defer></script>
+  </body>
+</html>

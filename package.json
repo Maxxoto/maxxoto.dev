@@ -1,19 +1,37 @@
 {
   "name": "maxxoto.dev",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.2.0",
+  "private": true,
   "engines": {
     "node": ">=22.12.0"
+  },
+  "emdash": {
+    "seed": "seed/seed.json"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "deploy": "astro build && cf deploy --prebuilt",
+    "typecheck": "astro check",
+    "types": "emdash types"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.1",
-    "astro": "^6.4.7",
-    "tailwindcss": "^4.3.1"
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/react": "^7.1.11",
+    "@emdash-cms/cloudflare": "^1.8.0",
+    "astro": "^7.5.3",
+    "emdash": "^1.8.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "cf": "^1.4.0",
+    "lightningcss": "^1.33.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.177.0"
   }
 }
