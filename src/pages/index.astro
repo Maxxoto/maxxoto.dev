@@ -8,14 +8,14 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const latest = posts.slice(0, 3);
 const totalPosts = posts.length;
-const lastDate = latest[0]?.dateISO ?? "2026-12-22";
+const lastDate = latest[0]?.dateISO ?? "—";
 const shownProjects = otherProjects.slice(0, 2);
 const projectCount = shownProjects.length + 1;
 ---
 
 <Base
-  title="Ahmat Dani Setiawan — Software Engineer · AI & Systems"
-  description="Ahmat Dani Setiawan — software engineer in Surabaya, UTC+7. Building AI agents, distributed systems, and developer tooling. Daily dev log, selected work, and CV."
+  title="Ahmat Dani Setiawan — Backend Automation Engineer · AI & Systems"
+  description="Ahmat Dani Setiawan — Backend Automation Engineer at TyrAds (Singapore), based in Surabaya, UTC+7. High-concurrency APIs, payment microservices, AI agents. Dev log, selected work, and CV."
   active="home"
 >
   <section class="hero" aria-labelledby="hero-name">
@@ -27,10 +27,10 @@ const projectCount = shownProjects.length + 1;
     <div class="hero-main">
       <span class="kicker"><span class="slashes">//</span> PROFILE — 2026.12</span>
       <h1 class="hero-name" id="hero-name">Ahmat Dani Setiawan<span class="caret" aria-hidden="true"></span></h1>
-      <p class="hero-role">Software Engineer · AI &amp; Systems · 5+ yrs</p>
+      <p class="hero-role">Backend Automation Engineer · AI &amp; Systems · 7+ yrs</p>
       <p class="hero-lead">
-        Building AI agents, distributed systems, and developer tooling. This node logs one entry most days:
-        experiments, failures, fixes.
+        Backend Automation Engineer at TyrAds (Singapore). I build high-concurrency API infrastructure, payment
+        microservices and automation — and, lately, AI agents. This node is my dev log: experiments, failures, fixes.
       </p>
 
       <div class="hero-cta">
@@ -69,7 +69,7 @@ const projectCount = shownProjects.length + 1;
           </a>
         </li>
       </ul>
-      <p class="readout-foot">last_log: {lastDate} · stack: go / python / ts / rust</p>
+      <p class="readout-foot">last_log: {lastDate} · stack: js / ts / python / go</p>
     </aside>
   </section>
 

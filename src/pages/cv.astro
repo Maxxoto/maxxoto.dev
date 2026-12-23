@@ -2,17 +2,18 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="CV — Ahmat Dani Setiawan" description="CV of Ahmat Dani Setiawan — software engineer, AI & systems, 5+ years. Skills, experience, education." active="cv">
+<Base title="CV — Ahmat Dani Setiawan" description="CV of Ahmat Dani Setiawan — Backend Automation Engineer, AI & Systems. Experience, education, certifications, volunteer work and projects." active="cv">
 
     <div class="cv">
 
       <header class="cv-head page-head">
         <div>
           <h1 class="cv-name">Ahmat Dani Setiawan</h1>
-          <p class="cv-tagline">Software Engineer · AI &amp; Systems · 5+ yrs</p>
+          <p class="cv-tagline">Backend Automation Engineer · AI &amp; Systems · 7+ yrs</p>
         </div>
         <ul class="cv-contact">
-          <li><a href="mailto:hello@maxxoto.dev">hello@maxxoto.dev</a></li>
+          <li><a href="mailto:ahmatdanis24@gmail.com">ahmatdanis24@gmail.com</a></li>
+          <li><a href="tel:+6285790736486">(+62) 857-9073-6486</a></li>
           <li><a href="https://github.com/maxxoto" target="_blank" rel="noopener noreferrer">github.com/maxxoto<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a href="https://linkedin.com/in/maxxoto" target="_blank" rel="noopener noreferrer">linkedin.com/in/maxxoto<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li>Surabaya, ID · UTC+7</li>
@@ -20,15 +21,15 @@ import Base from "../layouts/Base.astro";
       </header>
 
       <div class="cv-actions">
-        <button class="btn btn-primary" id="cv-download" type="button">DOWNLOAD PDF</button>
-        <p class="note">Opens the browser print dialog — choose &ldquo;Save as PDF&rdquo;. The page is already laid out for a single-column print.</p>
+        <a class="btn btn-primary" href="/cv-resume.pdf" download="Ahmat Dani Setiawan - Resume.pdf">DOWNLOAD PDF ↓</a>
+        <p class="note">Direct download — the same one-page resume, kept in sync with the page below.</p>
       </div>
 
       <section class="section cv-summary" aria-labelledby="summary-title">
         <div class="section-head">
           <h2 class="section-title" id="summary-title"><span class="slashes">//</span> SUMMARY</h2>
         </div>
-        <p>Software engineer with 5+ years building backend systems and developer tooling. Currently focused on AI agents: tool-calling loops, context management, and the reliability work that makes an agent safe to leave running. Comfortable from the kernel-adjacent pieces — FFI bridges, queues, container platforms — up to the interface sitting on top of them. Based in Surabaya, working across UTC+7 and overlap hours.</p>
+        <p>Backend Automation Engineer at TyrAds (Singapore) with 7+ years building backend systems — high-concurrency API infrastructure, payment microservices, and automation that removes manual handoffs. Previously backend engineer at PrimaKu and Sr. Backend Engineer at Wallet Codes. Recent work is centred on AI agents and LLM tooling: OpenAI API, LangChain, LangGraph, and Opik. Based in Surabaya, working across UTC+7.</p>
       </section>
 
       <section class="section" aria-labelledby="skills-title">
@@ -38,31 +39,31 @@ import Base from "../layouts/Base.astro";
         <dl class="skills">
           <div class="skill-row">
             <dt class="skill-group">Languages</dt>
-            <dd class="skill-items">Python, Go, TypeScript, JavaScript, Rust</dd>
+            <dd class="skill-items">JavaScript, TypeScript, Python, Go</dd>
           </div>
           <div class="skill-row">
             <dt class="skill-group">Backend</dt>
-            <dd class="skill-items">Node.js, Express, NestJS, Odoo, RabbitMQ, Kafka, Redis</dd>
+            <dd class="skill-items">ExpressJS, NestJS, Flask, Echo, Odoo, RabbitMQ, Kafka</dd>
           </div>
           <div class="skill-row">
             <dt class="skill-group">Frontend</dt>
-            <dd class="skill-items">React, React Native, VueJS, Tailwind CSS, Astro</dd>
+            <dd class="skill-items">ReactJS, React Native, IonicJS, TailwindCSS</dd>
           </div>
           <div class="skill-row">
-            <dt class="skill-group">Databases</dt>
-            <dd class="skill-items">PostgreSQL, MongoDB, MySQL, Firebase</dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-group">Cloud</dt>
-            <dd class="skill-items">AWS (ECS, EC2, CloudFront, S3), GCP, DigitalOcean</dd>
+            <dt class="skill-group">Database</dt>
+            <dd class="skill-items">MongoDB, Redis, MySQL, PostgreSQL, Firebase, ChromaDB, Qdrant</dd>
           </div>
           <div class="skill-row">
             <dt class="skill-group">DevOps</dt>
-            <dd class="skill-items">GitLab CI, Ansible, GitHub Actions, Docker, Prometheus, Grafana</dd>
+            <dd class="skill-items">Ansible, GitLab CI, GitHub Actions</dd>
           </div>
           <div class="skill-row">
-            <dt class="skill-group">AI/ML</dt>
-            <dd class="skill-items">LangChain, Ollama, PyTorch, Hermes Agent</dd>
+            <dt class="skill-group">Cloud</dt>
+            <dd class="skill-items">AWS, Google Cloud, DigitalOcean</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-group">ML / LLM</dt>
+            <dd class="skill-items">OpenAI API, LangChain, LangGraph, Opik</dd>
           </div>
         </dl>
       </section>
@@ -74,35 +75,67 @@ import Base from "../layouts/Base.astro";
 
         <ol class="timeline">
           <li class="timeline-item">
-            <span class="timeline-range">2024 — now</span>
-            <h3 class="timeline-role">Lead Software Engineer, AI Platform</h3>
-            <span class="timeline-org">Sagara Systems · remote, UTC+7</span>
-            <p class="timeline-desc">Owns an internal agent runtime in Python: tool-calling loops, retry and recovery policy, and the tracing that makes a bad turn debuggable. Ships the Go services behind it and reviews most of the platform&rsquo;s pull requests.</p>
+            <span class="timeline-range">Jan 2025 — Now</span>
+            <h3 class="timeline-role">Backend Automation Engineer</h3>
+            <span class="timeline-org">TyrAds PTE. LTD. · Singapore</span>
+            <ul class="cv-bullets">
+              <li>Standardized system architecture and technical direction by authoring RFC designs for core backend services and API infrastructure.</li>
+              <li>Automated publisher onboarding by integrating HubSpot workflows with internal APIs, replacing manual tracking and handoffs.</li>
+              <li>Maintained high-concurrency API infrastructure for core business operations and agency systems.</li>
+              <li>Built a comprehensive reporting dashboard using ClickHouse and NestJS.</li>
+            </ul>
           </li>
 
           <li class="timeline-item">
-            <span class="timeline-range">2022 — 2024</span>
-            <h3 class="timeline-role">Senior Backend Engineer</h3>
-            <span class="timeline-org">Pelita Data · Surabaya</span>
-            <p class="timeline-desc">Built NestJS and Go services for a logistics platform: Kafka ingestion, Redis-backed rate limiting, and PostgreSQL schemas that held up under the end-of-month spike. Owned the GitLab CI pipeline and the on-call rotation.</p>
+            <span class="timeline-range">Jan 2024 — Jan 2025</span>
+            <h3 class="timeline-role">Backend Engineer</h3>
+            <span class="timeline-org">PrimaKu · Jakarta</span>
+            <ul class="cv-bullets">
+              <li>Increased readability and testability of the existing codebase to 50% by initiating a unit test pipeline.</li>
+              <li>Optimized existing microservices by restructuring and migrating to a more efficient programming language using a system design approach.</li>
+              <li>Increased product quality by following clean code methodology and existing architecture.</li>
+              <li>Maintained developer productivity by initiating new tech improvements and tech sharing sessions.</li>
+            </ul>
           </li>
 
           <li class="timeline-item">
-            <span class="timeline-range">2020 — 2022</span>
-            <h3 class="timeline-role">Full-stack Engineer</h3>
-            <span class="timeline-org">Kawatana Labs · Surabaya</span>
-            <p class="timeline-desc">Shipped React front ends and Node.js APIs for client projects, then containerised the deployments with Docker so they stopped being documents on a wiki.</p>
+            <span class="timeline-range">Aug 2022 — Dec 2023</span>
+            <h3 class="timeline-role">Sr. Backend Engineer</h3>
+            <span class="timeline-org">Wallet Codes Sdn. Bhd. · Malaysia</span>
+            <ul class="cv-bullets">
+              <li>Increased payment service system scalability by 100% by migrating from legacy code to a new microservice architecture.</li>
+              <li>Optimized internal microservices by improving the existing codebase and implementing a new design pattern.</li>
+              <li>Increased transaction rate by integrating new payment gateways for multiple countries (Thailand, Taiwan, Myanmar, Philippines).</li>
+              <li>Improved team git workflow by contributing to technical discussions.</li>
+              <li>Maintained developer productivity by creating internal team documentation for backend, features and workflow.</li>
+            </ul>
           </li>
 
           <li class="timeline-item">
-            <span class="timeline-range">2019 — 2020</span>
-            <h3 class="timeline-role">Junior Developer, freelance</h3>
-            <span class="timeline-org">Surabaya</span>
-            <p class="timeline-desc">Built and maintained sites for small businesses. First exposure to Linux servers, backups, and the value of a deployment script that runs the same way twice.</p>
+            <span class="timeline-range">Feb 2021 — Aug 2022</span>
+            <h3 class="timeline-role">Software Engineer</h3>
+            <span class="timeline-org">Impact · Jakarta</span>
+            <ul class="cv-bullets">
+              <li>Created business solutions for consulting clients by developing modules and applications with Python (Odoo Framework), RabbitMQ, Redis, NestJS, and VueJS.</li>
+              <li>Optimized internal team workflow and deployment by writing automation code with Ansible and GitLab CI.</li>
+              <li>Improved internal products by providing a well-architected design system.</li>
+              <li>Contributed to standardized team code style, tech stack and deployment by creating technical documentation.</li>
+            </ul>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-range">Jan 2019 — Jan 2021</span>
+            <h3 class="timeline-role">Lead Software Engineer</h3>
+            <span class="timeline-org">PT. Satu Karya Bangsa · Surabaya</span>
+            <ul class="cv-bullets">
+              <li>Converted business analysis into technical solutions by developing custom modules and applications.</li>
+              <li>Provided the best customer experience through IT implementation, IT training, and support.</li>
+              <li>Created a social project: church booking (Gerejaku) and workshop ticket booking (Ayoloka) applications with React, React Native, Express, and MongoDB.</li>
+              <li>Led and mentored the team, providing mental and knowledge support.</li>
+              <li>Provided technical cloud deployment solutions for consulting clients and internal systems, maintaining cloud servers on AWS, local providers and on-premise.</li>
+            </ul>
           </li>
         </ol>
-
-        <p class="note">Sample timeline — replace these entries with the real roles before sending this page out.</p>
       </section>
 
       <section class="section" aria-labelledby="education-title">
@@ -111,12 +144,127 @@ import Base from "../layouts/Base.astro";
         </div>
         <ul class="edu">
           <li>
-            <span class="edu-title">S1 Informatics Engineering</span>
-            <span class="edu-meta">Surabaya, Indonesia · 2015 — 2019</span>
+            <span class="edu-title">Bachelor's Degree — Informatic Engineering</span>
+            <span class="edu-meta">Institut Teknologi Adhi Tama Surabaya · Jan 2018 — Dec 2023</span>
           </li>
           <li>
-            <span class="edu-title">Languages: Indonesian (native), English (professional)</span>
-            <span class="edu-meta">Working across UTC+7 and overlapping hours</span>
+            <span class="edu-title">Product Management</span>
+            <span class="edu-meta">Binar Academy · Oct 2022 — Feb 2023</span>
+          </li>
+          <li>
+            <span class="edu-title">Cloud Engineer Apprenticeship</span>
+            <span class="edu-meta">Bangkit 2021 by Google · Feb 2021 — Jul 2021</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="certification-title">
+        <div class="section-head">
+          <h2 class="section-title" id="certification-title"><span class="slashes">//</span> CERTIFICATIONS</h2>
+        </div>
+        <ul class="edu">
+          <li>
+            <span class="edu-title">AI Agents Course — Certificate of Excellence</span>
+            <span class="edu-meta">Hugging Face · May 2025</span>
+          </li>
+          <li>
+            <span class="edu-title">AI Agents Fundamental</span>
+            <span class="edu-meta">Hugging Face · Mar 2025</span>
+          </li>
+          <li>
+            <span class="edu-title">Google IT Support Professional</span>
+            <span class="edu-meta">Coursera · Apr 2021</span>
+          </li>
+          <li>
+            <span class="edu-title">Google IT Automation Professional</span>
+            <span class="edu-meta">Coursera · Mar 2021</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="awards-title">
+        <div class="section-head">
+          <h2 class="section-title" id="awards-title"><span class="slashes">//</span> AWARDS</h2>
+        </div>
+        <ul class="edu">
+          <li>
+            <span class="edu-title">2nd Place — Regional IT Desktop Application (.NET Framework)</span>
+            <span class="edu-meta">Malang · Mar 2017</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="volunteer-title">
+        <div class="section-head">
+          <h2 class="section-title" id="volunteer-title"><span class="slashes">//</span> VOLUNTEER</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-range">Aug 2020 — Jul 2021</span>
+            <h3 class="timeline-role">Software Engineer</h3>
+            <span class="timeline-org">Code For Asia Society Ltd. · Singapore</span>
+            <ul class="cv-bullets">
+              <li>Developed the community platform using ReactJS, MongoDB, and ExpressJS.</li>
+              <li>Managed servers and software architecture (DevOps, microservice) using AWS ECS, EC2, GitHub Actions, CloudFront, and S3.</li>
+              <li>Helped manage events (hackathons and more).</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-range">Sep 2020 — Oct 2020</span>
+            <h3 class="timeline-role">Fullstack Engineer</h3>
+            <span class="timeline-org">Call For Code IBM</span>
+            <ul class="cv-bullets">
+              <li>Solved the climate change hackathon challenge with a social media app that learns user behaviour using IBM machine learning when a natural disaster occurs.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-range">Apr 2020</span>
+            <h3 class="timeline-role">Hacker</h3>
+            <span class="timeline-org">Techstars Startup Weekend</span>
+            <ul class="cv-bullets">
+              <li>Solved a COVID-19 hackathon topic by building a web application prototype that monitors COVID-19 patients in real time using IoT.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-range">Mar 2019 — Aug 2020</span>
+            <h3 class="timeline-role">Future Leader Innovation Program</h3>
+            <span class="timeline-org">Code For Asia · Singapore</span>
+            <ul class="cv-bullets">
+              <li>Provided educational workshops by helping a team prepare for the events.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-range">Oct 2018 — Jan 2019</span>
+            <h3 class="timeline-role">Team Lead</h3>
+            <span class="timeline-org">Google Developers Student Club PENS · Surabaya</span>
+            <ul class="cv-bullets">
+              <li>Made a social impact for university students through workshops about the latest Google technology in Surabaya.</li>
+              <li>Developed the DSC PENS event platform for better team and student engagement.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 class="section-title" id="projects-title"><span class="slashes">//</span> PROJECTS</h2>
+        </div>
+        <ul class="edu">
+          <li>
+            <span class="edu-title">OdooERP Deployment Automation</span>
+            <span class="edu-meta">End-to-end integration of Odoo modules with ansible-py to automate deployment for ERP consulting clients.</span>
+          </li>
+          <li>
+            <span class="edu-title">Code For Asia — Notification Service</span>
+            <span class="edu-meta">Backend service that sends notifications over SMS and email using the SendGrid API.</span>
+          </li>
+          <li>
+            <span class="edu-title">Billing Service (Wallet Codes)</span>
+            <span class="edu-meta">Microservice handling end-user transactions per country, integrated with payment gateways and aggregators (SoNeT Taiwan, Blueplanet Myanmar, LinePay, ShopeePay PH).</span>
+          </li>
+          <li>
+            <span class="edu-title">Google DSC PENS Event Platform</span>
+            <span class="edu-meta">PWA that lets DSC PENS workshop attendees collect and redeem rewards.</span>
           </li>
         </ul>
       </section>

@@ -1146,6 +1146,19 @@ a.log-row:hover { background: var(--accent-soft); }
   line-height: 1.65;
 }
 
+.cv-bullets {
+  display: grid;
+  gap: 4px;
+  max-width: 68ch;
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cv-bullets li::marker { color: var(--accent); }
+
 .edu {
   display: grid;
   gap: var(--s3);
