@@ -20,7 +20,7 @@ export default defineConfig({
       SESSION: bindings.kv({
         id: "f1d0dd8100fd44e1a97ad4d7f310d0d6",
       }),
-      // MEDIA: bindings.r2({ name: "maxxoto-dev-media" }), // needs R2 enabled in dashboard
+      MEDIA: bindings.r2({ name: "maxxoto-dev" }),
       EMDASH_ROOMS: bindings.durableObject({
         worker: "maxxoto-dev",
         exportName: "EmDashRoom",
