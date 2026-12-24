@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="ruo harness">
+	<!-- Discord app icon source. Export a 512x512 PNG from this file before uploading:
+	     Discord downsamples above that and the mark turns to mush. -->
+	<defs>
+		<linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#1b1e29" />
+			<stop offset="1" stop-color="#12141b" />
+		</linearGradient>
+		<linearGradient id="ink" x1="0" y1="1" x2="1" y2="0">
+			<stop offset="0" stop-color="#6f7bd0" />
+			<stop offset="1" stop-color="#6fd3dd" />
+		</linearGradient>
+	</defs>
+	<rect width="512" height="512" rx="112" fill="url(#field)" />
+	<!-- A rune, not a letter: the chevron is the operator, the three bars are delegated work
+	     arriving back in parallel. -->
+	<path d="M160 196 L256 132 L352 196" fill="none" stroke="url(#ink)" stroke-width="26"
+		stroke-linecap="round" stroke-linejoin="round" />
+	<rect x="168" y="252" width="40" height="128" rx="20" fill="url(#ink)" opacity="0.55" />
+	<rect x="236" y="228" width="40" height="152" rx="20" fill="url(#ink)" opacity="0.8" />
+	<rect x="304" y="196" width="40" height="184" rx="20" fill="url(#ink)" />
+</svg>
